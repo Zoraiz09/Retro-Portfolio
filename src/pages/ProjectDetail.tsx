@@ -280,7 +280,7 @@ function Architecture({ project }: { project: (typeof projects)[number] }) {
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{ delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className="relative flex flex-1 flex-col items-center justify-center gap-2 border-2 border-cream bg-steel px-3 py-5 text-center shadow-[5px_5px_0_0_#A4C7E8]"
               >
@@ -300,7 +300,7 @@ function Architecture({ project }: { project: (typeof projects)[number] }) {
                   <motion.span
                     initial={{ opacity: 0, scale: 0.5 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false }}
                     transition={{ delay: i * 0.1 + 0.08 }}
                     className="block rotate-90 font-mono text-2xl font-bold leading-none text-coral sm:rotate-0"
                   >

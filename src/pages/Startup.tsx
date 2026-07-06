@@ -20,7 +20,7 @@ export function Startup() {
           </motion.div>
 
           <motion.h1 variants={riseItem} className="display mt-5 text-5xl sm:text-7xl">
-            PROJECT <span className="italic text-rust">IRIS</span>
+             <span className="italic text-rust">IRIS</span>
           </motion.h1>
 
           <motion.p variants={riseItem} className="mt-5 max-w-2xl font-mono text-sm leading-relaxed text-ink/75">

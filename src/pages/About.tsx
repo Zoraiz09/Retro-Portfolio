@@ -201,7 +201,7 @@ export function About() {
                       className="h-full bg-coral"
                       initial={{ width: 0 }}
                       whileInView={{ width: `${lang.level}%` }}
-                      viewport={{ once: true }}
+                      viewport={{ once: false }}
                       transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                     />
                   </div>

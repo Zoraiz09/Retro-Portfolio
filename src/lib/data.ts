@@ -24,9 +24,9 @@ export const profile = {
     "Researcher, engineer, and creative building distributed systems, intelligent infrastructure, and the occasional beautiful interface.",
   school: "Ghulam Ishaq Khan Institute (GIKI)",
   schoolShort: "GIKI",
-  semester: "6th Semester",
+  semester: "7th Semester",
   bio: [
-    "I'm a Computer Engineering student at the Ghulam Ishaq Khan Institute (GIKI), currently stepping out of my 6th semester with a deep fascination for how software interacts with physical and distributed systems. My engineering philosophy is built on three core pillars: architecting resilient backend infrastructure, training intelligent models, and writing tight hardware firmware.",
+    "I'm a Computer Engineering student at the Ghulam Ishaq Khan Institute (GIKI), currently stepping out of my 7th semester with a deep fascination for how software interacts with physical and distributed systems. My engineering philosophy is built on three core pillars: architecting resilient backend infrastructure, training intelligent models, and writing tight hardware firmware.",
     "On the infrastructure side, I focus on distributed systems — designing high-availability, partition-tolerant infrastructure that handles consensus, replication, and fault recovery at scale. I pair this with AI engineering: training and deploying models for real-world inference, taking systems all the way from raw data pipelines to low-latency serving.",
     "My roots, however, remain deeply tied to embedded & hardware. I love working with bare-metal firmware, RTL design, and building the physical bridge between silicon and software. Whether I'm building cloud-connected IoT devices or simulating custom computer architectures, I look at engineering as a blend of logic, performance, and scale.",
     "Beyond the technical terminal, I bring a strong layer of global collaboration. I operate fluidly across multicultural environments, backed by professional fluency in English and native mastery of Urdu and Pashto.",
@@ -119,7 +119,7 @@ export const capabilities: Capability[] = [
 export type Stat = { label: string; value: string };
 export const quickStats: Stat[] = [
   { label: "Education", value: "GIKI" },
-  { label: "Semester", value: "6th" },
+  { label: "Semester", value: "7th" },
   { label: "Based In", value: "Peshawar, PK" },
   { label: "Focus", value: "Systems · AI · HW" },
 ];
@@ -489,9 +489,123 @@ export const startup: Startup = {
   repo: "https://github.com/Zoraiz09",
 };
 
+/* ── Work experience ── */
+export type ExperienceBullet = { label: string; body: string };
+export type Experience = {
+  id: string;
+  index: string;
+  role: string;
+  company: string;
+  /** Omitted when the role has no single fixed office. */
+  location?: string;
+  period: string;
+  /** True while the role is ongoing — renders a live status pill. */
+  current?: boolean;
+  accent: AccentKey;
+  /** Short one-liner shown under the role in the timeline. */
+  summary: string;
+  bullets: ExperienceBullet[];
+  stack: string[];
+};
+
+export const experience: Experience[] = [
+  {
+    id: "KINOLANE_AI",
+    index: "01",
+    role: "AI Engineer",
+    company: "Kinolane",
+    location: "Remote",
+    period: "June 2026 — Present",
+    current: true,
+    accent: "sky",
+    summary:
+      "Building growth and media infrastructure for the platform — a custom referral system, backend optimization, and programmatic video generation with Remotion.",
+    bullets: [
+      {
+        label: "Custom System Development",
+        body: "Collaborated with the engineering team to build and implement a custom referral system, contributing directly to platform growth and user acquisition efforts.",
+      },
+      {
+        label: "Backend Architecture",
+        body: "Contributed to the maintenance and optimization of core backend infrastructure, working alongside senior developers to ensure smooth API integrations and data flow.",
+      },
+      {
+        label: "Programmatic Video Generation",
+        body: "Supported the team in integrating automated, code-driven video creation pipelines using Remotion to scale media production.",
+      },
+      {
+        label: "Feature Integration & Optimization",
+        body: "Participated in ongoing system improvements by working with cross-functional team members to refactor backend logic, deploy new features, and ensure clean architecture.",
+      },
+    ],
+    stack: ["Remotion", "Backend APIs", "Referral Systems", "Refactoring", "Feature Delivery"],
+  },
+  {
+    id: "ARL_IT_SWE",
+    index: "02",
+    role: "IT & Software Development Intern",
+    company: "Attock Refinery Limited",
+    location: "Rawalpindi, Pakistan",
+    period: "Summer 2026",
+    accent: "coral",
+    summary:
+      "Built and deployed an internal RAG assistant over company documents, and tuned the retrieval pipeline that feeds it.",
+    bullets: [
+      {
+        label: "Enterprise AI Development",
+        body: "Designed and deployed a Retrieval-Augmented Generation (RAG) chatbot integrated securely with internal company documents to streamline employee information retrieval.",
+      },
+      {
+        label: "Search & Data Pipeline Optimization",
+        body: "Engineered the data ingestion pipeline using semantic chunking strategies to preserve context. Improved query accuracy by implementing hybrid search and advanced reranking algorithms to ensure precise, highly relevant responses.",
+      },
+      {
+        label: "Enterprise Systems Integration",
+        body: "Acquired hands-on experience with IBM Maximo (Enterprise Asset Management), analyzing its structural architecture, deployment lifecycle, and cross-departmental integration across the refinery.",
+      },
+      {
+        label: "Code Refactoring & Maintenance",
+        body: "Applied software engineering best practices to refactor existing codebases, resulting in enhanced system maintainability, reduced technical debt, and improved application performance.",
+      },
+    ],
+    stack: ["RAG", "Semantic Chunking", "Hybrid Search", "Reranking", "IBM Maximo", "Refactoring"],
+  },
+  {
+    id: "AIGENMAT_RND",
+    index: "03",
+    role: "Research & Development Intern",
+    company: "AIGenMat",
+    location: "Peshawar, Pakistan",
+    period: "June 2025 — August 2025",
+    accent: "mustard",
+    summary:
+      "Supported the AI engineering team on data preparation, exploratory analysis, and pipeline documentation inside a fast-moving startup.",
+    bullets: [
+      {
+        label: "Data Preparation & Pipeline Support",
+        body: "Assisted the AI engineering team by performing extensive data cleaning, preprocessing, and validation to ensure high-quality inputs for machine learning models.",
+      },
+      {
+        label: "Foundational AI/ML Training",
+        body: "Gained practical, task-based exposure to modern machine learning workflows, model training lifecycles, and data-handling best practices within a fast-paced startup environment.",
+      },
+      {
+        label: "Exploratory Data Analysis",
+        body: "Conducted preliminary exploratory analysis on datasets to identify anomalies, standardize formats, and streamline the data ingestion process for senior engineers.",
+      },
+      {
+        label: "Technical Problem Solving",
+        body: "Supported ongoing R&D projects by troubleshooting minor technical bottlenecks, documenting data pipelines, and contributing to a collaborative engineering culture.",
+      },
+    ],
+    stack: ["Data Cleaning", "Preprocessing", "EDA", "ML Workflows", "Documentation"],
+  },
+];
+
 export const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
+  { label: "Experience", to: "/experience" },
   { label: "Projects", to: "/projects" },
   { label: "Startup", to: "/startup" },
   { label: "Contact", to: "/contact" },

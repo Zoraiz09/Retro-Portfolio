@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { profile, projects } from "../lib/data";
+import { profile, projects, experience } from "../lib/data";
 
 type Line = { kind: "in" | "out" | "sys" | "err" | "link"; text: string; href?: string };
 
@@ -68,7 +68,8 @@ export function Terminal() {
           { kind: "out", text: "  whoami      who is this guy" },
           { kind: "out", text: "  ls          list projects" },
           { kind: "out", text: "  open <n>    open project n (e.g. open 2)" },
-          { kind: "out", text: "  goto <pg>   home | about | projects | startup | contact" },
+          { kind: "out", text: "  goto <pg>   home | about | experience | projects | startup | contact" },
+          { kind: "out", text: "  work        where I have shipped" },
           { kind: "out", text: "  social      links to find me" },
           { kind: "out", text: "  resume      view background" },
           { kind: "out", text: "  matrix      enter the construct" },
@@ -104,7 +105,7 @@ export function Terminal() {
       }
       case "goto":
       case "cd": {
-        const map: Record<string, string> = { home: "/", "~": "/", about: "/about", projects: "/projects", startup: "/startup", iris: "/startup", contact: "/contact" };
+        const map: Record<string, string> = { home: "/", "~": "/", about: "/about", experience: "/experience", work: "/experience", projects: "/projects", startup: "/startup", iris: "/startup", contact: "/contact" };
         const dest = map[arg];
         if (dest !== undefined) {
           print({ kind: "sys", text: `navigating → ${arg}` });
@@ -119,6 +120,16 @@ export function Terminal() {
           { kind: "link", text: "GitHub   → " + profile.githubHandle, href: profile.github },
           { kind: "link", text: "LinkedIn → " + profile.linkedinHandle, href: profile.linkedin },
           { kind: "link", text: "Email    → " + profile.email, href: `mailto:${profile.email}` },
+        );
+        break;
+      case "work":
+      case "experience":
+        print(
+          ...experience.map((j) => ({
+            kind: "out" as const,
+            text: `  [${j.index}] ${j.company.padEnd(26)} ${j.period}`,
+          })),
+          { kind: "out", text: "→ 'goto work' for the full log." },
         );
         break;
       case "resume":

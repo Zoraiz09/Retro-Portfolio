@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Page, Container } from "../components/Layout";
-import { Tag, Sticker, Reveal } from "../components/ui";
+import { Tag, Sticker, Reveal, XMark, SlashRule, Splat, FunkHeader, tiltBy } from "../components/ui";
 import { riseItem, staggerParent } from "../components/motion";
 import { profile, quickStats, capabilities, languages, accentBg } from "../lib/data";
 
@@ -15,9 +15,11 @@ export function About() {
             <Tag dot="bg-coral" className="text-ink/60">
               FILE_01 // PROFILE
             </Tag>
-            <h1 className="display mt-4 text-5xl sm:text-7xl">
+            <h1 className="glitch display relative mt-4 text-5xl sm:text-7xl">
               ABOUT <span className="italic text-rust">ME</span>
+              <XMark className="absolute -top-2 left-[10.5rem] hidden h-9 w-9 animate-drift sm:block" color="#C7C1B2" />
             </h1>
+            <SlashRule className="mt-4 w-40" color="#E5561F" />
             <p className="mt-5 max-w-2xl font-display text-xl font-700 leading-snug text-ink/80 sm:text-2xl">
               {profile.headline}
             </p>
@@ -25,7 +27,8 @@ export function About() {
 
           {/* identity + quick stats */}
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-            <motion.article variants={riseItem} className="panel noise overflow-hidden">
+            <motion.article variants={riseItem} className="taped tilt-l-sm">
+              <div className="panel noise overflow-hidden shadow-stacked-sky">
               <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   identity_card.dat
@@ -33,7 +36,7 @@ export function About() {
                 <span className="font-mono text-[10px] text-mint">● VERIFIED</span>
               </div>
               <div className="grid gap-6 p-6 sm:grid-cols-[auto_1fr]">
-                <div className="relative grid h-40 w-40 shrink-0 place-items-center overflow-hidden border-2 border-ink bg-steel shadow-brutal-sm">
+                <div className="relative grid h-40 w-40 shrink-0 -rotate-2 place-items-center overflow-hidden border-2 border-ink bg-steel shadow-brutal-sm">
                   <img
                     src={profile.photoSquare}
                     alt="Zoraiz Arshad"
@@ -44,7 +47,7 @@ export function About() {
                   </span>
                 </div>
                 <div>
-                  <Sticker className="bg-coral text-cream" rotate={-2}>
+                  <Sticker className="sticker-live bg-coral text-ink" rotate={-4}>
                     ENGINEER
                   </Sticker>
                   <h2 className="display mt-3 text-3xl">{profile.name}</h2>
@@ -54,18 +57,24 @@ export function About() {
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {["Researcher", "Builder", "Tinkerer"].map((r, i) => (
-                      <span key={r} className={`sticker ${["bg-mustard", "bg-sky", "bg-mint"][i]} text-ink`}>
+                      <Sticker
+                        key={r}
+                        className={`sticker-live ${["bg-mustard", "bg-sky", "bg-mint"][i]} text-ink`}
+                        rotate={[-3, 2, -1.5][i]}
+                      >
                         {r}
-                      </span>
+                      </Sticker>
                     ))}
                   </div>
                 </div>
               </div>
+              </div>
             </motion.article>
 
-            <motion.aside variants={riseItem} className="panel bg-mustard p-6 text-ink">
-              <Tag className="text-ink/60">QUICK_STATS</Tag>
-              <ul className="mt-5 space-y-4">
+            <motion.aside variants={riseItem} className="panel halftone tilt-r-sm relative overflow-hidden bg-bubble p-6 text-ink shadow-brutal-coral">
+              <Splat className="absolute -right-5 -top-5 h-20 w-20 animate-swing opacity-30" color="#E5561F" />
+              <Tag className="relative text-ink/60">QUICK_STATS</Tag>
+              <ul className="relative mt-5 space-y-4">
                 {quickStats.map((s) => (
                   <li key={s.label} className="flex items-center justify-between border-b border-ink/20 pb-3">
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
@@ -80,17 +89,14 @@ export function About() {
         </motion.div>
 
         {/* ── NARRATIVE / BIO ───────────────────────────── */}
-        <Reveal className="mt-16">
-          <Tag className="text-ink/50">BIO // THE_LONG_VERSION</Tag>
-          <h2 className="display mt-3 text-4xl sm:text-5xl">
-            THE <span className="italic text-rust">STORY</span>
-          </h2>
+        <Reveal className="mt-20">
+          <FunkHeader label="BIO // THE_LONG_VERSION" title="THE" accentWord="STORY" ghost="02" />
         </Reveal>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.7fr_1fr]">
           {/* paragraphs */}
           <Reveal>
-            <div className="panel space-y-5 p-7">
+            <div className="panel tilt-l-sm space-y-5 p-7 shadow-brutal-mustard">
               {profile.bio.map((para, i) => (
                 <p
                   key={i}
@@ -101,14 +107,21 @@ export function About() {
                   {para}
                 </p>
               ))}
+              <Link
+                to="/experience"
+                className="slash-link font-mono text-xs font-bold uppercase tracking-[0.16em] text-rust"
+              >
+                See where I have worked →
+              </Link>
             </div>
           </Reveal>
 
           {/* education + facts side card */}
           <Reveal delay={0.08}>
             <div className="flex h-full flex-col gap-5">
-              <div className="panel bg-navy p-6 text-cream">
-                <Tag className="text-mustard">EDUCATION</Tag>
+              <div className="panel tilt-r-sm relative overflow-hidden bg-navy p-6 text-cream shadow-brutal-mint">
+                <div className="hatch-cream pointer-events-none absolute inset-0 opacity-40" />
+                <Tag className="relative text-mustard">EDUCATION</Tag>
                 <h3 className="display mt-3 text-2xl leading-tight">
                   Computer Engineering
                 </h3>
@@ -120,9 +133,10 @@ export function About() {
                   <Row k="BASED IN" v={profile.location} />
                 </div>
               </div>
-              <div className="panel bg-sky p-6 text-ink">
-                <Tag className="text-ink/60">PHILOSOPHY</Tag>
-                <p className="mt-3 font-display text-lg font-700 leading-snug">
+              <div className="panel halftone tilt-l-sm relative overflow-hidden bg-sky p-6 text-ink shadow-brutal-bubble">
+                <XMark className="absolute -right-3 -top-3 h-12 w-12 animate-swing" color="#C4922C" />
+                <Tag className="relative text-ink/60">PHILOSOPHY</Tag>
+                <p className="relative mt-3 font-display text-lg font-700 leading-snug">
                   Engineering as a blend of logic, performance, and scale.
                 </p>
               </div>
@@ -131,21 +145,20 @@ export function About() {
         </div>
 
         {/* ── ENGINEERING PILLARS ───────────────────────── */}
-        <Reveal className="mt-16">
-          <Tag className="text-ink/50">CAPABILITY_MATRIX // 03 PILLARS</Tag>
-          <h2 className="display mt-3 text-4xl sm:text-5xl">
-            WHAT I <span className="italic text-rust">BRING</span>
-          </h2>
-          <p className="mt-3 max-w-xl font-mono text-sm text-ink/65">
+        <Reveal className="mt-20">
+          <FunkHeader label="CAPABILITY_MATRIX // 03 PILLARS" title="WHAT I" accentWord="BRING" ghost="03" />
+          <p className="mt-4 max-w-xl font-mono text-sm text-ink/65">
             Three core pillars — each one wired to the projects that prove it out.
           </p>
         </Reveal>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {capabilities.slice(0, 3).map((cap, i) => (
-            <Reveal key={cap.id} delay={i * 0.08}>
-              <motion.article whileHover={{ y: -6 }} className={`panel flex h-full flex-col ${accentBg[cap.accent]} p-6`}>
+            <Reveal key={cap.id} delay={i * 0.08} className={i === 1 ? "md:mt-8" : ""}>
+              <article
+                className={`panel halftone flex h-full flex-col ${accentBg[cap.accent]} p-6 ${tiltBy(i, true)}`}
+              >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-10 w-10 place-items-center border-2 border-ink bg-cream font-mono text-sm font-bold shadow-brutal-sm">
+                  <span className="grid h-10 w-10 -rotate-6 place-items-center border-2 border-ink bg-cream font-mono text-sm font-bold shadow-brutal-sm">
                     0{i + 1}
                   </span>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink/55">
@@ -173,14 +186,14 @@ export function About() {
                     </div>
                   </div>
                 )}
-              </motion.article>
+              </article>
             </Reveal>
           ))}
         </div>
 
         {/* ── COMMUNICATION PROTOCOLS ───────────────────── */}
-        <Reveal className="mt-16">
-          <div className="panel overflow-hidden">
+        <Reveal className="mt-20">
+          <div className="panel tilt-r-sm overflow-hidden shadow-brutal-sky">
             <div className="flex items-center justify-between border-b-2 border-ink bg-navy px-5 py-3">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-cream">
                 Communication Protocols

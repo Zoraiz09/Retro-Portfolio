@@ -191,3 +191,146 @@ export function RepoButton({
     </a>
   );
 }
+
+/* ── Deterministic tilt class picker ────────────────────── */
+/** Alternates lean direction by index so rows of cards never line up square. */
+export function tiltBy(i: number, small = false) {
+  const s = small ? "-sm" : "";
+  return i % 2 === 0 ? `tilt-l${s}` : `tilt-r${s}`;
+}
+
+/* ── Oversized outlined numeral (decorative) ────────────── */
+export function GhostNum({
+  children,
+  className = "",
+  cream,
+}: {
+  children: ReactNode;
+  className?: string;
+  cream?: boolean;
+}) {
+  return (
+    <span
+      aria-hidden
+      className={`display pointer-events-none select-none text-[8rem] leading-none ${
+        cream ? "text-stroke-cream" : "text-stroke"
+      } ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* ── Street marks ───────────────────────────────────────── */
+/** Fat marker X — the tag scrawled next to a headline. */
+export function XMark({ className = "", color = "#E5561F" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={`h-8 w-8 ${className}`} fill="none" aria-hidden>
+      <path
+        d="M6 4 L36 33 L30 37 L2 9 Z"
+        fill={color}
+        stroke="#0C0C0C"
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M34 4 L38 9 L10 37 L4 33 Z"
+        fill={color}
+        stroke="#0C0C0C"
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Scratched tally rule — hard slashes, used where a wavy rule used to sit. */
+export function SlashRule({ className = "", color = "#0C0C0C" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 120 12" className={`h-3 w-32 ${className}`} fill="none" preserveAspectRatio="none" aria-hidden>
+      {[0, 12, 24, 36, 48, 60, 72, 84, 96, 108].map((x) => (
+        <path key={x} d={`M${x + 8} 1 L${x + 1} 11`} stroke={color} strokeWidth={3} strokeLinecap="butt" />
+      ))}
+    </svg>
+  );
+}
+
+/** Curved marker arrow — points at whatever it sits beside. */
+export function CurveArrow({ className = "", color = "#0C0C0C" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 60 48" className={`h-12 w-14 ${className}`} fill="none" aria-hidden>
+      <path d="M4 6 C26 4 46 14 50 34" stroke={color} strokeWidth={4} strokeLinecap="round" />
+      <path d="M41 27 L52 38 L38 41" stroke={color} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Spray-paint splat — irregular blob with overspray dots. */
+export function Splat({ className = "", color = "#E5561F" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 80 80" className={`h-16 w-16 ${className}`} fill="none" aria-hidden>
+      <path
+        d="M28 8 C40 2 52 9 55 18 C68 16 76 26 72 37 C79 45 74 58 63 60 C60 72 46 77 37 70 C26 76 14 69 14 58 C4 53 3 39 12 33 C9 22 17 10 28 8 Z"
+        fill={color}
+        stroke="#0C0C0C"
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <circle cx="71" cy="14" r="3.5" fill={color} stroke="#0C0C0C" strokeWidth={1.5} />
+      <circle cx="9" cy="63" r="2.5" fill={color} stroke="#0C0C0C" strokeWidth={1.5} />
+      <circle cx="60" cy="73" r="2" fill={color} stroke="#0C0C0C" strokeWidth={1.5} />
+    </svg>
+  );
+}
+
+/* ── Full-bleed colour band wrapper ─────────────────────── */
+/** Rotated colour slab that bleeds past the viewport edges. */
+export function Slab({
+  children,
+  tone = "mustard",
+  flip,
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: "coral" | "mustard" | "sky" | "navy" | "cement" | "steel";
+  flip?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`slab slab-${tone} ${flip ? "slab-flip" : ""} ${className}`}>{children}</div>
+  );
+}
+
+/* ── Funky section header ───────────────────────────────── */
+/** Eyebrow + display title, with an optional squiggle and ghost numeral. */
+export function FunkHeader({
+  label,
+  title,
+  accentWord,
+  ghost,
+  right,
+  className = "",
+}: {
+  label: string;
+  title: string;
+  accentWord?: string;
+  ghost?: string;
+  right?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`relative flex flex-wrap items-end justify-between gap-4 ${className}`}>
+      {ghost && (
+        <GhostNum className="absolute -top-10 right-0 hidden opacity-[0.14] sm:block">{ghost}</GhostNum>
+      )}
+      <div className="relative">
+        <Tag className="text-ink/50">{label}</Tag>
+        <h2 className="glitch display mt-3 text-4xl sm:text-5xl">
+          {title} {accentWord && <span className="italic text-rust">{accentWord}</span>}
+        </h2>
+        <SlashRule className="mt-3" color="#A83B12" />
+      </div>
+      {right}
+    </div>
+  );
+}

@@ -1,24 +1,26 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Page, Container } from "../components/Layout";
-import { Tag, Sticker, Reveal, Arrow, GitHubIcon, LinkedInIcon, MailIcon } from "../components/ui";
+import {
+  Tag, Sticker, Reveal, Arrow, GitHubIcon, LinkedInIcon, MailIcon,
+  XMark, SlashRule, CurveArrow, Splat, FunkHeader, GhostNum, Slab, tiltBy,
+} from "../components/ui";
 import { Marquee } from "../components/Marquee";
 import { Magnetic } from "../components/Magnetic";
 import { riseItem, staggerParent } from "../components/motion";
 import {
   profile,
   toolbox,
-  capabilities,
   projects,
-  quickStats,
   startup,
+  experience,
   accentBg,
 } from "../lib/data";
 
 const socials = [
   { label: "GitHub", href: profile.github, external: true, Icon: GitHubIcon, hover: "hover:bg-ink hover:text-cream" },
   { label: "LinkedIn", href: profile.linkedin, external: true, Icon: LinkedInIcon, hover: "hover:bg-sky" },
-  { label: "Email", href: `mailto:${profile.email}`, external: false, Icon: MailIcon, hover: "hover:bg-coral hover:text-cream" },
+  { label: "Email", href: `mailto:${profile.email}`, external: false, Icon: MailIcon, hover: "hover:bg-coral hover:text-ink" },
 ] as const;
 
 const channels = [
@@ -48,11 +50,25 @@ export function Home() {
               </Tag>
             </motion.div>
 
-            <motion.h1 variants={riseItem} className="glitch display mt-5 text-[13vw] leading-[0.86] sm:text-7xl lg:text-[5.4rem]">
+            <motion.h1
+              variants={riseItem}
+              className="glitch display relative mt-5 text-[13vw] leading-[0.86] sm:text-7xl lg:text-[5.4rem]"
+            >
               HELLO, I&apos;M
+              <XMark className="absolute -right-2 top-1 h-7 w-7 animate-drift sm:-right-8 sm:h-10 sm:w-10" color="#C4922C" />
               <br />
-              <span className="italic text-rust">ZORAIZ</span> ARSHAD
+              <span className="italic text-rust">ZORAIZ</span>{" "}
+              <span className="text-stroke">ARSHAD</span>
             </motion.h1>
+            <motion.div variants={riseItem} className="mt-4 flex flex-wrap items-center gap-3">
+              <Sticker className="sticker-live bg-mint text-ink" rotate={-3}>
+                <span className="h-2 w-2 animate-blink bg-ink" />
+                {profile.status}
+              </Sticker>
+              <Sticker className="sticker-live bg-bubble text-ink" rotate={2}>
+                {profile.schoolShort} · {profile.semester}
+              </Sticker>
+            </motion.div>
 
             <motion.p variants={riseItem} className="mt-6 max-w-xl font-mono text-sm leading-relaxed text-ink/75">
               I&apos;m a Computer Engineering student at {profile.schoolShort} ({profile.semester}),
@@ -61,9 +77,10 @@ export function Home() {
               and care about making systems that are reliable, fast, and genuinely useful.
             </motion.p>
 
-            <motion.div variants={riseItem} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div variants={riseItem} className="relative mt-8 flex flex-wrap items-center gap-3">
+              <CurveArrow className="absolute -left-14 -top-8 hidden -scale-x-100 animate-drift-slow lg:block" color="#D63A00" />
               <Magnetic>
-                <Link to="/projects" className="btn-coral">
+                <Link to="/projects" className="btn-slab">
                   View Projects <Arrow />
                 </Link>
               </Magnetic>
@@ -77,7 +94,8 @@ export function Home() {
 
           {/* right — profile / status card + quick contact */}
           <div>
-          <motion.div variants={riseItem} className="panel noise overflow-hidden">
+          <motion.div variants={riseItem} className="taped tilt-r">
+            <div className="panel noise overflow-hidden shadow-stacked-sky">
             <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-3 py-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                 profile.sys
@@ -125,11 +143,12 @@ export function Home() {
                 </div>
               ))}
             </div>
+            </div>
           </motion.div>
 
           {/* quick contact — reach me directly without the contact page */}
           <motion.div variants={riseItem} className="mt-4 grid grid-cols-3 gap-3">
-            {socials.map((s) => (
+            {socials.map((s, i) => (
               <motion.a
                 key={s.label}
                 href={s.href}
@@ -137,8 +156,9 @@ export function Home() {
                 rel={s.external ? "noreferrer" : undefined}
                 aria-label={s.label}
                 title={s.label}
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -5, rotate: 0 }}
                 whileTap={{ scale: 0.96 }}
+                style={{ rotate: [-3, 2, -1.5][i % 3] }}
                 className={`group flex flex-col items-center gap-2 border-2 border-ink bg-paper py-4 text-ink shadow-brutal-sm transition-colors ${s.hover}`}
               >
                 <s.Icon className="h-5 w-5" />
@@ -154,100 +174,95 @@ export function Home() {
 
       {/* ── MARQUEE ──────────────────────────────────────── */}
       <div className="mt-10">
-        <Marquee items={["DISTRIBUTED SYSTEMS", "AI ENGINEERING", "EMBEDDED", "RUST", "PYTHON", "RESEARCH"]} className="bg-coral text-cream" />
+        <Marquee
+          items={["DISTRIBUTED SYSTEMS", "AI ENGINEERING", "EMBEDDED", "RUST", "PYTHON", "RESEARCH"]}
+          className="bg-ink text-cream"
+          tilt={-1.8}
+        />
       </div>
 
-      {/* ── QUICK STATS STRIP ────────────────────────────── */}
+      {/* ── EXPERIENCE ───────────────────────────────────── */}
       <Container className="mt-12">
         <Reveal>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {quickStats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                whileHover={{ y: -5 }}
-                className={`panel p-5 text-center ${["bg-coral text-cream", "bg-mustard", "bg-sky", "bg-mint"][i % 4]}`}
+          <FunkHeader
+            label="WHERE_I_WORKED // LOG"
+            title="WORK"
+            accentWord="LOG"
+            ghost="01"
+            right={
+              <Link
+                to="/experience"
+                className="slash-link font-mono text-xs font-bold uppercase tracking-[0.16em] text-rust"
               >
-                <div className="display text-2xl sm:text-3xl">{s.value}</div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] opacity-80">
-                  {s.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </Reveal>
-      </Container>
-
-      {/* ── ABOUT SNAPSHOT ───────────────────────────────── */}
-      <Container className="mt-16">
-        <Reveal>
-          <Tag className="text-ink/50">WHO_I_AM // SNAPSHOT</Tag>
-          <h2 className="glitch display mt-3 text-4xl sm:text-5xl">
-            THE <span className="italic text-rust">STORY</span>
-          </h2>
-          <p className="mt-3 max-w-2xl font-display text-lg font-700 leading-snug text-ink/80 sm:text-xl">
-            {profile.headline}
-          </p>
+                Full log <Arrow className="h-3.5 w-3.5" />
+              </Link>
+            }
+          />
         </Reveal>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.7fr_1fr]">
-          {/* condensed bio */}
-          <Reveal>
-            <div className="panel space-y-5 p-7">
-              {profile.bio.slice(0, 2).map((para, i) => (
-                <p
-                  key={i}
-                  className={`font-mono text-sm leading-relaxed text-ink/80 ${
-                    i === 0 ? "border-l-4 border-coral pl-4" : ""
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {experience.map((job, i) => (
+            <Reveal key={job.id} delay={i * 0.08} className={["md:mt-0", "md:mt-8", "md:mt-3"][i % 3]}>
+              <Link to="/experience" className={`block h-full ${tiltBy(i, true)}`}>
+                <article
+                  className={`panel flex h-full flex-col overflow-hidden ${
+                    ["shadow-brutal-coral", "shadow-brutal-mustard", "shadow-brutal-sky"][i % 3]
                   }`}
                 >
-                  {para}
-                </p>
-              ))}
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-rust hover:underline"
-              >
-                Read the full story <Arrow className="h-3.5 w-3.5" />
+                  <div
+                    className={`flex items-center justify-between border-b-2 border-ink ${
+                      accentBg[job.accent]
+                    } px-4 py-2.5 text-ink`}
+                  >
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
+                      {job.period}
+                    </span>
+                    <span className="border-2 border-ink bg-cream px-1.5 font-mono text-[10px] font-bold">
+                      {job.current ? "● ACTIVE" : job.index}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="display text-xl leading-tight">{job.role}</h3>
+                    <p className="mt-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-ink/60">
+                      {job.company}
+                      {job.location ? ` · ${job.location}` : ""}
+                    </p>
+                    <p className="mt-4 font-mono text-[13px] leading-relaxed text-ink/75">
+                      {job.summary}
+                    </p>
+                    <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                      {job.stack.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="border-2 border-ink bg-cream px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide shadow-brutal-sm"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
               </Link>
-            </div>
-          </Reveal>
-
-          {/* education + languages side cards */}
-          <Reveal delay={0.08}>
-            <div className="flex h-full flex-col gap-5">
-              <div className="panel bg-navy p-6 text-cream">
-                <Tag className="text-mustard">EDUCATION</Tag>
-                <h3 className="display mt-3 text-2xl leading-tight">Computer Engineering</h3>
-                <p className="mt-2 font-mono text-sm text-cream/75">{profile.school}</p>
-                <div className="dotted my-4 h-0.5 w-full opacity-20" />
-                <div className="space-y-2 font-mono text-[12px]">
-                  <Row k="STANDING" v={profile.semester} />
-                  <Row k="DEGREE" v="B.Sc. CE" />
-                  <Row k="BASED IN" v={profile.location} />
-                </div>
-              </div>
-              <div className="panel bg-sky p-6 text-ink">
-                <Tag className="text-ink/60">PHILOSOPHY</Tag>
-                <p className="mt-3 font-display text-lg font-700 leading-snug">
-                  Engineering as a blend of logic, performance, and scale.
-                </p>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          ))}
         </div>
       </Container>
 
       {/* ── TOOLBOX ──────────────────────────────────────── */}
-      <Container className="mt-16">
+      <Container className="mt-24">
+        <Slab tone="cement" flip className="py-10">
         <Reveal>
-          <div className="flex items-end justify-between">
-            <h2 className="glitch display text-4xl sm:text-5xl">
-              TOOL<span className="italic text-rust">BOX</span>
-            </h2>
-            <Tag className="hidden text-ink/50 sm:flex">DRAG ME →</Tag>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="relative">
+              <h2 className="glitch display text-4xl sm:text-5xl">
+                TOOL<span className="italic text-rust">BOX</span>
+              </h2>
+              <SlashRule className="mt-2" color="#0C0C0C" />
+            </div>
+            <span className="sticker sticker-live rotate-3 bg-ink text-cream">DRAG ME →</span>
           </div>
         </Reveal>
-        <Reveal className="mt-6">
+        <Reveal className="mt-7">
           <div className="flex flex-wrap gap-3">
             {toolbox.map((tool, i) => (
               <motion.span
@@ -258,49 +273,25 @@ export function Home() {
                 dragTransition={{ bounceStiffness: 460, bounceDamping: 16 }}
                 whileHover={{ y: -4, rotate: i % 2 ? 2 : -2 }}
                 whileDrag={{ scale: 1.18, rotate: i % 2 ? 8 : -8, zIndex: 30, cursor: "grabbing" }}
-                className={`sticker ${accentBg[tool.accent]} cursor-grab select-none text-ink`}
+                className={`sticker ${accentBg[tool.accent]} cursor-grab select-none px-3 py-1.5 text-[11px] text-ink shadow-brutal-sm`}
               >
                 {tool.name}
               </motion.span>
             ))}
           </div>
         </Reveal>
-      </Container>
-
-      {/* ── CAPABILITIES ─────────────────────────────────── */}
-      <Container className="mt-16">
-        <Reveal>
-          <Tag className="text-ink/50">WHAT I DO // CAPABILITIES</Tag>
-          <h2 className="glitch display mt-3 text-4xl sm:text-5xl">
-            CORE <span className="italic text-rust">SYSTEMS</span>
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {capabilities.map((cap, i) => (
-            <Reveal key={cap.id} delay={i * 0.07}>
-              <motion.article
-                whileHover={{ y: -5 }}
-                className={`panel h-full ${accentBg[cap.accent]} p-6 text-ink`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid h-9 w-9 place-items-center border-2 border-ink bg-cream font-mono text-sm font-bold shadow-brutal-sm">
-                    0{i + 1}
-                  </span>
-                  <Tag className="text-ink/60">{cap.id}</Tag>
-                </div>
-                <h3 className="display mt-5 text-2xl">{cap.title}</h3>
-                <p className="mt-2 font-mono text-[13px] leading-relaxed text-ink/80">{cap.body}</p>
-              </motion.article>
-            </Reveal>
-          ))}
-        </div>
+        </Slab>
       </Container>
 
       {/* ── PROJECT ARCHIVE — full grid ──────────────────── */}
       <Container className="mt-20">
         <Reveal>
-          <div className="panel noise overflow-hidden bg-navy text-cream">
-            <div className="grid gap-0 md:grid-cols-[1fr_1.1fr]">
+          <div className="taped taped-r tilt-l-sm">
+          <div className="panel noise relative overflow-hidden bg-navy text-cream shadow-stacked">
+            <GhostNum cream className="absolute -bottom-6 left-4 z-0 opacity-10">
+              {String(projects.length).padStart(2, "0")}
+            </GhostNum>
+            <div className="relative grid gap-0 md:grid-cols-[1fr_1.1fr]">
               <div className="border-b-2 border-cream/20 p-8 md:border-b-0 md:border-r-2">
                 <Tag className="text-mustard">PROJECT_ARCHIVE // {projects.length} ENTRIES</Tag>
                 <h2 className="glitch display mt-4 text-4xl sm:text-5xl">
@@ -312,7 +303,7 @@ export function Home() {
                   A curated archive of systems built, broken, and rebuilt — from
                   distributed storage engines to autonomous field robotics.
                 </p>
-                <Link to="/projects" className="btn-coral mt-7">
+                <Link to="/projects" className="btn-slab mt-7">
                   Browse Archive <Arrow />
                 </Link>
               </div>
@@ -339,17 +330,22 @@ export function Home() {
               </Link>
             </div>
           </div>
+          </div>
         </Reveal>
 
         {/* every project at a glance */}
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.slice(1).map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 3) * 0.06}>
+            <Reveal key={p.slug} delay={(i % 3) * 0.06} className={i % 2 ? "lg:mt-8" : ""}>
               <Link
                 to={`/projects/${p.slug}`}
-                className="group block h-full"
+                className={`group block h-full ${tiltBy(i, true)}`}
               >
-                <motion.article whileHover={{ y: -6 }} className="panel flex h-full flex-col overflow-hidden">
+                <article
+                  className={`panel flex h-full flex-col overflow-hidden ${
+                    ["shadow-brutal-coral", "shadow-brutal-mint", "shadow-brutal-sky", "shadow-brutal-mustard", "shadow-brutal-bubble"][i % 5]
+                  }`}
+                >
                   <ProjectThumb p={p} className="h-36" />
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="display text-2xl transition-colors group-hover:text-rust">
@@ -367,7 +363,7 @@ export function Home() {
                       ))}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </Link>
             </Reveal>
           ))}
@@ -377,13 +373,18 @@ export function Home() {
       {/* ── STARTUP IRIS FEATURE ─────────────────────────── */}
       <Container className="mt-20">
         <Reveal>
-          <Tag className="text-ink/50">VENTURE // CO-FOUNDER</Tag>
-          <h2 className="glitch display mt-3 text-4xl sm:text-5xl">
-            THE <span className="italic text-rust">STARTUP</span>
-          </h2>
+          <FunkHeader
+            label="VENTURE // CO-FOUNDER"
+            title="THE"
+            accentWord="STARTUP"
+            ghost="S1"
+            right={
+              <Splat className="hidden animate-swing sm:block" color="#7A8752" />
+            }
+          />
         </Reveal>
         <Reveal className="mt-8">
-          <div className="panel noise overflow-hidden">
+          <div className="panel noise tilt-r-sm overflow-hidden shadow-stacked-mustard">
             <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
               {/* image */}
               <div className="relative border-b-2 border-ink bg-steel lg:border-b-0 lg:border-r-2">
@@ -393,7 +394,7 @@ export function Home() {
                   className="h-full max-h-[360px] w-full object-cover"
                 />
                 <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-                  <Sticker className="bg-coral text-cream" rotate={-2}>★ {startup.title}</Sticker>
+                  <Sticker className="bg-coral text-ink" rotate={-2}>▪ {startup.title}</Sticker>
                   <Sticker className={`${accentBg[startup.accent]} text-ink`}>{startup.status}</Sticker>
                 </div>
               </div>
@@ -409,9 +410,9 @@ export function Home() {
                   {startup.traction.map((m, i) => (
                     <div
                       key={m.label}
-                      className={`border-2 border-ink p-3 text-center shadow-brutal-sm ${
-                        ["bg-coral text-cream", "bg-mustard", "bg-sky", "bg-mint"][i % 4]
-                      }`}
+                      className={`border-2 border-ink p-3 text-center shadow-brutal-sm transition-transform hover:rotate-0 ${
+                        ["bg-coral text-ink", "bg-mustard", "bg-sky", "bg-mint"][i % 4]
+                      } ${i % 2 ? "rotate-1" : "-rotate-1"}`}
                     >
                       <div className="display text-base">{m.value}</div>
                       <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] opacity-80">
@@ -428,7 +429,7 @@ export function Home() {
                   </span>
                 </p>
 
-                <Link to="/startup" className="btn-coral mt-6">
+                <Link to="/startup" className="btn-slab mt-6">
                   See the Venture <Arrow />
                 </Link>
               </div>
@@ -440,12 +441,15 @@ export function Home() {
       {/* ── CONTACT / LET'S TALK ─────────────────────────── */}
       <Container className="mt-20 pb-8">
         <Reveal>
-          <div className="panel noise overflow-hidden bg-ink text-cream">
-            <div className="grid gap-0 md:grid-cols-[1fr_1fr]">
+          <div className="panel noise grit relative overflow-hidden bg-ink text-cream shadow-brutal-coral">
+            <div className="hatch-cream pointer-events-none absolute inset-0 opacity-50" />
+            <div className="relative grid gap-0 md:grid-cols-[1fr_1fr]">
               <div className="border-b-2 border-cream/20 p-8 md:border-b-0 md:border-r-2">
                 <Tag dot="bg-mint" className="text-cream/60">{profile.status}</Tag>
                 <h2 className="glitch display mt-4 text-4xl sm:text-5xl">
                   LET&apos;S <span className="italic text-coral">BUILD</span>
+                  <br />
+                  <span className="text-stroke-cream">SOMETHING</span>
                 </h2>
                 <p className="mt-4 max-w-sm font-mono text-sm leading-relaxed text-cream/70">
                   Open to internships, research, and collaboration. Reach me directly below,
@@ -456,7 +460,7 @@ export function Home() {
                   <span><span className="text-cream/40">TZ //</span> GMT+5 (PKT)</span>
                   <span><span className="text-cream/40">REPLY //</span> &lt; 48 HRS</span>
                 </div>
-                <Link to="/contact" className="btn-coral mt-7">
+                <Link to="/contact" className="btn-slab mt-7 shadow-brutal-cream">
                   Open Contact Terminal <Arrow />
                 </Link>
               </div>
@@ -501,7 +505,7 @@ function ProjectThumb({ p, className = "" }: { p: (typeof projects)[number]; cla
           className="absolute inset-0 flex items-center justify-center gap-3"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 30% 20%, rgba(124,110,230,.45), transparent 55%), radial-gradient(circle at 80% 80%, rgba(90,140,230,.4), transparent 50%), linear-gradient(#1b1530, #1b1530)",
+              "radial-gradient(circle at 30% 20%, rgba(255,77,0,.30), transparent 55%), radial-gradient(circle at 80% 80%, rgba(159,176,189,.25), transparent 50%), linear-gradient(#1A1C1D, #101112)",
           }}
         >
           {(p.gallery ?? [p.image]).slice(0, 2).map((src) => (
@@ -531,15 +535,6 @@ function ProjectThumb({ p, className = "" }: { p: (typeof projects)[number]; cla
       <span className="absolute bottom-2 left-3 font-mono text-[10px] uppercase tracking-widest text-cream/70">
         FILE_{p.index}
       </span>
-    </div>
-  );
-}
-
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-center justify-between border-b border-cream/15 pb-1.5">
-      <span className="uppercase tracking-[0.16em] text-cream/45">{k}</span>
-      <span className="font-bold">{v}</span>
     </div>
   );
 }

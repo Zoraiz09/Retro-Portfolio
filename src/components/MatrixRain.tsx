@@ -49,7 +49,7 @@ export function MatrixRain() {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
         // leading glyph bright mint, trail coral-ish
-        ctx.fillStyle = Math.random() > 0.975 ? "#FF5C46" : "#B2D8A6";
+        ctx.fillStyle = Math.random() > 0.975 ? "#E5561F" : "#7A8752";
         ctx.fillText(ch, x, y);
         if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;

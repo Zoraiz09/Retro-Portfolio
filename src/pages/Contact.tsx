@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Page, Container } from "../components/Layout";
-import { Tag, Reveal } from "../components/ui";
+import { Tag, Reveal, Sticker, XMark, SlashRule, Splat } from "../components/ui";
 import { riseItem, staggerParent } from "../components/motion";
 import { profile } from "../lib/data";
 
@@ -84,16 +84,18 @@ export function Contact() {
             <Tag dot="bg-coral" className="text-ink/60">
               NEW_MESSAGE // SECURE_CHANNEL
             </Tag>
-            <h1 className="display mt-4 text-5xl sm:text-6xl">
-              CONTACT TERMINAL
+            <h1 className="glitch display relative mt-4 text-5xl sm:text-6xl">
+              CONTACT <span className="text-stroke">TERMINAL</span>
               <br />
               <span className="italic text-rust">— MESSAGE UPLINK</span>
+              <XMark className="absolute -top-4 right-6 hidden h-10 w-10 animate-drift lg:block" color="#C7C1B2" />
             </h1>
+            <SlashRule className="mt-4 w-64" color="#E5561F" />
           </motion.div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
             {/* form */}
-            <motion.div variants={riseItem} className="panel overflow-hidden">
+            <motion.div variants={riseItem} className="panel tilt-l-sm overflow-hidden shadow-stacked-sky">
               <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream">
                   uplink_form.exe
@@ -107,7 +109,7 @@ export function Contact() {
                     initial={{ scale: 0.7, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                    className="grid h-16 w-16 place-items-center border-2 border-ink bg-mint shadow-brutal"
+                    className="grid h-16 w-16 -rotate-6 place-items-center border-2 border-ink bg-mint shadow-brutal"
                   >
                     <span className="font-display text-3xl font-900">✓</span>
                   </motion.div>
@@ -172,7 +174,7 @@ export function Contact() {
 
             {/* side panels */}
             <div className="space-y-5">
-              <motion.div variants={riseItem} className="panel bg-mustard p-6 text-ink">
+              <motion.div variants={riseItem} className="panel bg-bubble p-6 text-ink">
                 <Tag className="text-ink/60">LOCATION_STATUS</Tag>
                 <div className="relative mt-4 grid h-28 place-items-center overflow-hidden border-2 border-ink bg-steel">
                   <div
@@ -195,9 +197,18 @@ export function Contact() {
                 </div>
               </motion.div>
 
-              <motion.div variants={riseItem} className="panel p-6">
-                <Tag className="text-ink/50">DIRECT_CHANNELS</Tag>
-                <ul className="mt-4 space-y-2.5">
+              <motion.div
+                variants={riseItem}
+                className="panel tilt-r-sm relative overflow-hidden p-6 shadow-brutal-mint"
+              >
+                <Splat className="absolute -right-6 -top-6 h-24 w-24 animate-swing opacity-25" color="#C4922C" />
+                <div className="relative flex flex-wrap items-center justify-between gap-2">
+                  <Tag className="text-ink/50">DIRECT_CHANNELS</Tag>
+                  <Sticker className="sticker-live bg-coral text-ink" rotate={3}>
+                    Fastest route
+                  </Sticker>
+                </div>
+                <ul className="relative mt-4 space-y-2.5">
                   {channels.map((c) => (
                     <li key={c.label}>
                       <a
@@ -220,7 +231,7 @@ export function Contact() {
 
           {/* terminal log */}
           <Reveal className="mt-8">
-            <div className="border-2 border-ink bg-[#101820] p-4 font-mono text-[11.5px] leading-relaxed text-mint/90 shadow-brutal">
+            <div className="tilt-l-sm border-2 border-ink bg-[#0E1011] p-4 font-mono text-[11.5px] leading-relaxed text-mint shadow-brutal-coral">
               <p><span className="text-cream/40">[sys]</span> Establishing secure uplink to {profile.name}…</p>
               <p><span className="text-cream/40">[sys]</span> Handshake complete. Channel encrypted.</p>
               <p><span className="text-mustard">[ready]</span> Awaiting transmission <span className="animate-blink">▋</span></p>

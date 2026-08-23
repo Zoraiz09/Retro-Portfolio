@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Page, Container } from "../components/Layout";
-import { Tag } from "../components/ui";
+import { Tag, Sticker, XMark, SlashRule } from "../components/ui";
 
 export function NotFound() {
   return (
@@ -11,7 +11,8 @@ export function NotFound() {
           <Tag dot="bg-coral" className="text-ink/60">
             ERROR // SIGNAL_LOST
           </Tag>
-          <h1 className="display mt-5 text-[22vw] leading-none sm:text-9xl">
+          <h1 className="display relative mt-5 text-[22vw] leading-none sm:text-9xl">
+            <XMark className="absolute -top-2 right-0 h-10 w-10 animate-drift" color="#C4922C" />
             4
             <motion.span
               className="inline-block cursor-grab italic text-rust"
@@ -24,10 +25,19 @@ export function NotFound() {
             </motion.span>
             4
           </h1>
+          <SlashRule className="mx-auto mt-2 w-40" color="#E5561F" />
           <p className="mt-4 font-mono text-sm text-ink/65">
             This file was never written, or has been purged from the archive.
           </p>
-          <Link to="/" className="btn-coral mt-8">
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+            <Sticker className="sticker-live bg-mustard text-ink" rotate={-3}>
+              404 // NOT_FOUND
+            </Sticker>
+            <Sticker className="sticker-live bg-sky text-ink" rotate={2}>
+              TRY THE ARCHIVE
+            </Sticker>
+          </div>
+          <Link to="/" className="btn-slab mt-8">
             Return To Base
           </Link>
         </div>

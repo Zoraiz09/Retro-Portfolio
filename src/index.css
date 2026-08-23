@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --grid: rgba(22, 20, 15, 0.05);
+    --grid: rgba(12, 12, 12, 0.07);
   }
 
   * {
@@ -26,7 +26,13 @@
   }
 
   ::selection {
-    @apply bg-coral text-cream;
+    @apply bg-coral text-ink;
+  }
+
+  /* Keyboard focus is a hard brutalist offset ring — never a soft glow. */
+  :focus-visible {
+    outline: 3px solid #e5561f;
+    outline-offset: 3px;
   }
 
   /* Brutalist scrollbar */
@@ -36,11 +42,11 @@
   }
   ::-webkit-scrollbar-track {
     @apply bg-cream;
-    border-left: 2px solid #16140f;
+    border-left: 2px solid #0c0c0c;
   }
   ::-webkit-scrollbar-thumb {
     @apply bg-ink;
-    border: 3px solid #f4f1e8;
+    border: 3px solid #dedcd5;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-coral;
@@ -66,6 +72,12 @@
     @apply inline-flex items-center gap-1.5 border-2 border-ink px-2.5 py-1 font-mono text-[10px]
       font-bold uppercase tracking-[0.15em] shadow-brutal-sm;
   }
+  /* Shakes once on hover — the "peel me off" cue. Animates the standalone
+     `rotate` property so it stacks on top of the sticker's inline base tilt
+     rather than replacing it. */
+  .sticker-live:hover {
+    animation: wobble-rot 0.5s ease-in-out;
+  }
 
   /* ── Buttons ────────────────────────────────────────── */
   .btn {
@@ -75,13 +87,20 @@
       active:translate-y-[2px] active:shadow-none;
   }
   .btn-coral {
-    @apply btn bg-coral text-cream;
+    @apply btn bg-coral text-ink;
   }
   .btn-ink {
     @apply btn bg-ink text-cream;
   }
   .btn-ghost {
     @apply btn bg-paper text-ink;
+  }
+  /* Oversized call-to-action with a stacked two-tone drop. */
+  .btn-slab {
+    @apply inline-flex items-center justify-center gap-2.5 border-2 border-ink bg-ink px-7 py-3.5
+      font-mono text-sm font-bold uppercase tracking-[0.15em] text-cream shadow-stacked
+      transition-all duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px]
+      active:translate-x-[3px] active:translate-y-[3px] active:shadow-brutal-sm;
   }
 
   /* ── Section heading display ────────────────────────── */
@@ -91,9 +110,157 @@
 
   /* dotted divider */
   .dotted {
-    background-image: radial-gradient(circle, #16140f 1.2px, transparent 1.2px);
+    background-image: radial-gradient(circle, #0c0c0c 1.2px, transparent 1.2px);
     background-size: 10px 2px;
     background-repeat: repeat-x;
+  }
+
+  /* ── Pasted-on tilt ─────────────────────────────────── */
+  /* Cards sit slightly crooked, then snap straight and lift on hover.
+     Uses the standalone `rotate`/`translate` properties rather than
+     `transform`, so these compose with Framer Motion's transform writes
+     instead of overwriting (or being overwritten by) them. */
+  .tilt-l,
+  .tilt-r,
+  .tilt-l-sm,
+  .tilt-r-sm {
+    transition: rotate 0.2s ease-out, translate 0.2s ease-out;
+  }
+  .tilt-l {
+    rotate: -1.6deg;
+  }
+  .tilt-r {
+    rotate: 1.6deg;
+  }
+  .tilt-l-sm {
+    rotate: -0.8deg;
+  }
+  .tilt-r-sm {
+    rotate: 0.8deg;
+  }
+  .tilt-l:hover,
+  .tilt-r:hover,
+  .tilt-l-sm:hover,
+  .tilt-r-sm:hover {
+    rotate: 0deg;
+    translate: -2px -4px;
+  }
+
+  /* ── Gaffer-tape strip ──────────────────────────────── */
+  /* Matte gunmetal duct tape with a ribbed weave and torn ends — the
+     workshop version of the masking tape it replaces. */
+  .taped {
+    position: relative;
+  }
+  .taped::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 20;
+    height: 24px;
+    width: 108px;
+    transform: translateX(-50%) rotate(-2deg);
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05),
+        rgba(255, 255, 255, 0.05) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      linear-gradient(180deg, #4a4e50, #313436 55%, #24272880);
+    box-shadow: inset 0 0 0 1px rgba(12, 12, 12, 0.55);
+    /* ragged torn edges left and right */
+    clip-path: polygon(
+      3% 0, 12% 6%, 26% 0, 41% 5%, 58% 0, 74% 6%, 88% 0, 97% 4%,
+      100% 96%, 86% 100%, 71% 94%, 55% 100%, 38% 95%, 22% 100%, 8% 94%, 0 99%
+    );
+    pointer-events: none;
+  }
+  .taped-r::before {
+    left: auto;
+    right: 16px;
+    transform: rotate(7deg);
+  }
+
+  /* ── Hazard stripes ─────────────────────────────────── */
+  .caution {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #0c0c0c,
+      #0c0c0c 12px,
+      #c4922c 12px,
+      #c4922c 24px
+    );
+  }
+  .caution-orange {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #0c0c0c,
+      #0c0c0c 12px,
+      #e5561f 12px,
+      #e5561f 24px
+    );
+  }
+
+  /* ── Full-bleed colour band ─────────────────────────── */
+  /* Breaks the endless cream. Rotated so the page stops reading as a stack of boxes. */
+  .slab {
+    position: relative;
+    isolation: isolate;
+  }
+  .slab::before {
+    content: "";
+    position: absolute;
+    inset: -2.5rem -50vw;
+    z-index: -1;
+    border-top: 2px solid #0c0c0c;
+    border-bottom: 2px solid #0c0c0c;
+    transform: rotate(-1.2deg);
+  }
+  .slab-coral::before {
+    background: #e5561f;
+  }
+  .slab-mustard::before {
+    background: #c4922c;
+  }
+  .slab-sky::before {
+    background: #8d9aa5;
+  }
+  .slab-navy::before {
+    background: #17191a;
+  }
+  /* Neutral tones — these are what large surfaces should use. */
+  .slab-cement::before {
+    background: #c7c1b2;
+  }
+  .slab-steel::before {
+    background: #8d9aa5;
+  }
+  .slab-flip::before {
+    transform: rotate(1.2deg);
+  }
+
+  /* ── Marker-slash underline for inline links ────────── */
+  .slash-link {
+    @apply relative inline-flex items-center gap-2;
+    background-image: repeating-linear-gradient(
+      -60deg,
+      #a83b12,
+      #a83b12 2px,
+      transparent 2px,
+      transparent 6px
+    );
+    background-repeat: repeat-x;
+    background-position: 0 100%;
+    background-size: 100% 5px;
+    padding-bottom: 7px;
+    transition: background-size 0.2s ease, filter 0.2s ease;
+  }
+  .slash-link:hover {
+    background-size: 100% 9px;
+    filter: brightness(1.15);
   }
 
   /* ── Chromatic-aberration glitch on hover ───────────── */
@@ -105,27 +272,70 @@
   }
 }
 
+@keyframes wobble-rot {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -5deg;
+  }
+  40% {
+    rotate: 4deg;
+  }
+  60% {
+    rotate: -3deg;
+  }
+  80% {
+    rotate: 2deg;
+  }
+}
+
 @keyframes glitch-shadow {
   0% {
     text-shadow: 0 0 transparent;
   }
   25% {
-    text-shadow: -2px 0 #ff5c46, 2px 0 #a4c7e8;
+    text-shadow: -2px 0 #e5561f, 2px 0 #8d9aa5;
   }
   50% {
-    text-shadow: 2px 0 #ff5c46, -2px 0 #b2d8a6;
+    text-shadow: 2px 0 #e5561f, -2px 0 #c4922c;
   }
   75% {
-    text-shadow: -1px -1px #f5c24b, 1px 1px #a4c7e8;
+    text-shadow: -1px -1px #c4922c, 1px 1px #8d9aa5;
   }
   100% {
-    text-shadow: 1px 0 #ff5c46, -1px 0 #a4c7e8;
+    text-shadow: 1px 0 #e5561f, -1px 0 #8d9aa5;
   }
 }
 
+/* Anything decorative or looping stops; hover/tilt payoffs stay instant. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .glitch:hover {
     animation: none;
+  }
+  .sticker-live:hover {
+    animation: none;
+  }
+  .tilt-l,
+  .tilt-r,
+  .tilt-l-sm,
+  .tilt-r-sm {
+    transition: none;
+  }
+  .animate-drift,
+  .animate-drift-slow,
+  .animate-swing,
+  .animate-float,
+  .animate-scan-line,
+  .animate-dash-march,
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-marquee-rev {
+    animation: none !important;
   }
 }
 
@@ -134,7 +344,11 @@
     font-weight: 900;
   }
   .text-stroke {
-    -webkit-text-stroke: 2px #16140f;
+    -webkit-text-stroke: 2px #0c0c0c;
+    color: transparent;
+  }
+  .text-stroke-cream {
+    -webkit-text-stroke: 2px #dedcd5;
     color: transparent;
   }
   .noise {
@@ -148,5 +362,43 @@
     opacity: 0.5;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  }
+
+  /* Halftone dot field — print-shop texture for flat colour blocks. */
+  .halftone {
+    background-image: radial-gradient(circle, rgba(12, 12, 12, 0.24) 1.4px, transparent 1.4px);
+    background-size: 9px 9px;
+  }
+  /* Spray speckle — overspray grit for flat colour blocks. */
+  .grit {
+    position: relative;
+  }
+  .grit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  }
+
+  /* Diagonal hatch — reads as a technical fill, not a gradient. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(12, 12, 12, 0.16),
+      rgba(12, 12, 12, 0.16) 1.5px,
+      transparent 1.5px,
+      transparent 8px
+    );
+  }
+  .hatch-cream {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(222, 220, 213, 0.16),
+      rgba(222, 220, 213, 0.16) 1.5px,
+      transparent 1.5px,
+      transparent 8px
+    );
   }
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* Brand palette for the confetti shards. */
-const SHARD_COLORS = ["#FF5C46", "#F5C24B", "#A4C7E8", "#B2D8A6", "#F4B7C7", "#E23E22"];
+const SHARD_COLORS = ["#E5561F", "#C4922C", "#8D9AA5", "#7A8752", "#C7C1B2", "#D63A00"];
 
 /* The sacred sequence. */
 const KONAMI = [
@@ -123,7 +123,7 @@ export function EasterEggs() {
                 height: s.size,
                 background: s.char ? "transparent" : s.color,
                 color: s.color,
-                border: s.char ? "none" : "2px solid #16140F",
+                border: s.char ? "none" : "2px solid #0C0C0C",
                 fontSize: s.size + 4,
                 lineHeight: 1,
                 display: "grid",

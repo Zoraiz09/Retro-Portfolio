@@ -2,7 +2,7 @@ import { useState, Fragment } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
 import { Page, Container } from "../components/Layout";
-import { Tag, Sticker, Reveal, Arrow, RepoButton } from "../components/ui";
+import { Tag, Sticker, Reveal, Arrow, RepoButton, XMark, SlashRule, GhostNum } from "../components/ui";
 import { riseItem, staggerParent } from "../components/motion";
 import { projects, accentBg } from "../lib/data";
 
@@ -36,7 +36,7 @@ export function ProjectDetail() {
         {/* back */}
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink/60 transition-colors hover:text-rust"
+          className="slash-link font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink/70 hover:text-rust"
         >
           <Arrow className="rotate-180" /> Back To Archive
         </Link>
@@ -44,19 +44,33 @@ export function ProjectDetail() {
         {/* header */}
         <motion.div variants={staggerParent} initial="hidden" animate="show" className="mt-6">
           <motion.div variants={riseItem} className="flex flex-wrap items-center gap-2">
-            <Sticker className={`${accentBg[project.accent]} text-ink`}>{project.status}</Sticker>
-            <Sticker className="bg-paper text-ink">{project.year}</Sticker>
-            <Sticker className="bg-paper text-ink">PROJ_{project.index}</Sticker>
+            <Sticker className={`sticker-live ${accentBg[project.accent]} text-ink`} rotate={-3}>
+              {project.status}
+            </Sticker>
+            <Sticker className="sticker-live bg-paper text-ink" rotate={2}>
+              {project.year}
+            </Sticker>
+            <Sticker className="sticker-live bg-paper text-ink" rotate={-1.5}>
+              PROJ_{project.index}
+            </Sticker>
           </motion.div>
 
-          <motion.h1 variants={riseItem} className="display mt-5 text-5xl sm:text-6xl">
+          <motion.h1
+            variants={riseItem}
+            className="glitch display relative mt-5 text-5xl sm:text-6xl"
+          >
+            <GhostNum className="absolute -right-2 -top-14 hidden opacity-[0.12] lg:block">
+              {project.index}
+            </GhostNum>
             {project.title.split(" ").slice(0, -1).join(" ")}{" "}
             <span className="italic text-rust">{project.title.split(" ").slice(-1)}</span>
+            <XMark className="absolute -top-4 -left-8 hidden h-8 w-8 animate-drift lg:block" color="#C4922C" />
           </motion.h1>
+          <SlashRule className="mt-4 w-44" color="#E5561F" />
 
           <motion.blockquote
             variants={riseItem}
-            className={`mt-6 border-l-4 border-ink ${accentBg[project.accent]} p-5`}
+            className={`tilt-l-sm mt-6 border-2 border-l-[10px] border-ink ${accentBg[project.accent]} p-5 shadow-brutal-sm`}
           >
             <p className="font-display text-xl font-700 leading-snug text-ink">“{project.subtitle}”</p>
           </motion.blockquote>
@@ -124,15 +138,16 @@ export function ProjectDetail() {
         <Reveal className="mt-16">
           <Link
             to={`/projects/${next.slug}`}
-            className="panel group flex items-center justify-between bg-navy p-6 text-cream"
+            className="panel tilt-r-sm group relative flex items-center justify-between overflow-hidden bg-navy p-6 text-cream shadow-brutal-coral"
           >
-            <div>
+            <div className="hatch-cream pointer-events-none absolute inset-0 opacity-40" />
+            <div className="relative">
               <Tag className="text-mustard">NEXT_FILE //</Tag>
               <h3 className="display mt-2 text-2xl transition-colors group-hover:text-coral sm:text-3xl">
                 {next.title}
               </h3>
             </div>
-            <Arrow className="h-7 w-7 text-coral transition-transform group-hover:translate-x-2" />
+            <Arrow className="relative h-7 w-7 text-coral transition-transform group-hover:translate-x-2" />
           </Link>
         </Reveal>
       </Container>
@@ -144,13 +159,13 @@ export function ProjectDetail() {
 function Overview({ project }: { project: (typeof projects)[number] }) {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-      <div className="panel p-6">
+      <div className="panel tilt-l-sm p-6 shadow-brutal-sky">
         {project.gallery && project.gallery.length > 0 ? (
           <figure className="mb-6">
             <div
               className="flex flex-wrap justify-center gap-5 rounded-sm border-2 border-ink p-5"
               style={{
-                backgroundColor: "#1b1530",
+                backgroundColor: "#16181A",
                 backgroundImage:
                   "radial-gradient(circle at 30% 20%, rgba(124,110,230,.35), transparent 55%), radial-gradient(circle at 80% 80%, rgba(90,140,230,.3), transparent 50%)",
               }}
@@ -193,7 +208,7 @@ function Overview({ project }: { project: (typeof projects)[number] }) {
         </ul>
       </div>
 
-      <aside className="panel bg-mustard p-6 text-ink">
+      <aside className="panel halftone tilt-r-sm bg-mustard p-6 text-ink shadow-brutal-coral">
         <Tag className="text-ink/60">STACK // {project.stack.length}</Tag>
         <div className="mt-4 flex flex-wrap gap-2">
           {project.stack.map((s) => (
@@ -219,7 +234,7 @@ function TechSpec({ project }: { project: (typeof projects)[number] }) {
           </span>
           <span className="font-mono text-[10px] text-mint">READ_ONLY</span>
         </div>
-        <div className="space-y-2 bg-[#101820] p-5 font-mono text-[12.5px] leading-relaxed text-mint/90">
+        <div className="space-y-2 bg-[#0E1011] p-5 font-mono text-[12.5px] leading-relaxed text-mint">
           <p><span className="text-cream/40">$</span> cat spec --project {project.index}</p>
           <p className="text-cream/80">{project.summary}</p>
           <p className="pt-2"><span className="text-cream/40">$</span> ls ./highlights</p>
@@ -235,7 +250,7 @@ function TechSpec({ project }: { project: (typeof projects)[number] }) {
       </div>
 
       {/* critical files */}
-      <aside className="panel bg-coral p-6 text-cream">
+      <aside className="panel halftone tilt-r-sm bg-coral p-6 text-ink shadow-brutal-mustard">
         <Tag className="text-cream/80">CRITICAL_FILES</Tag>
         <ul className="mt-4 space-y-3">
           {project.files.map((f) => (
@@ -264,7 +279,7 @@ function Architecture({ project }: { project: (typeof projects)[number] }) {
       <div
         className="relative p-6 sm:p-10"
         style={{
-          backgroundColor: "#15323F",
+          backgroundColor: "#17191A",
           backgroundImage:
             "linear-gradient(rgba(164,199,232,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(164,199,232,.14) 1px,transparent 1px)",
           backgroundSize: "28px 28px",
@@ -282,7 +297,7 @@ function Architecture({ project }: { project: (typeof projects)[number] }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false }}
                 transition={{ delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative flex flex-1 flex-col items-center justify-center gap-2 border-2 border-cream bg-steel px-3 py-5 text-center shadow-[5px_5px_0_0_#A4C7E8]"
+                className="relative flex flex-1 flex-col items-center justify-center gap-2 border-2 border-cream bg-steel px-3 py-5 text-center shadow-[5px_5px_0_0_#8D9AA5]"
               >
                 <span className="absolute left-2 top-1.5 font-mono text-[9px] text-sky/60">
                   0{i + 1}

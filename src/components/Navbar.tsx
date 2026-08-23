@@ -22,16 +22,19 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream/95 backdrop-blur">
+      {/* hazard bar — first thing you see, straight off a work site */}
+      <div className="caution h-2 w-full border-b-2 border-ink" />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Logo */}
         <Link to="/" className="group flex items-center gap-2.5" onClick={onLogoTap}>
           <motion.span
             animate={logoControls}
-            className="grid h-8 w-8 place-items-center border-2 border-ink bg-coral font-display text-base font-900 text-cream shadow-brutal-sm"
+            whileHover={{ scale: 1.12 }}
+            className="grid h-9 w-9 -rotate-6 place-items-center border-2 border-ink bg-coral font-display text-lg font-900 text-ink shadow-brutal-sm"
           >
             Z
           </motion.span>
-          <span className="font-display text-sm font-800 uppercase tracking-[0.12em]">
+          <span className="font-display text-sm font-800 uppercase tracking-[0.12em] transition-colors group-hover:text-rust">
             Zoraiz Arshad
           </span>
         </Link>
@@ -43,20 +46,23 @@ export function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `relative px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
-                  isActive ? "text-rust" : "text-ink hover:text-coral"
+                `relative px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all duration-150 ${
+                  isActive
+                    ? "-rotate-2 text-ink"
+                    : "text-ink hover:-translate-y-0.5 hover:rotate-2 hover:text-rust"
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {link.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-2 -bottom-0.5 h-0.5 bg-rust"
+                      layoutId="nav-chip"
+                      className="absolute inset-0 -z-10 border-2 border-ink bg-coral shadow-brutal-sm"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
+                  <span className="relative">{link.label}</span>
                 </>
               )}
             </NavLink>
@@ -99,8 +105,10 @@ export function Navbar() {
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `border-b border-ink/10 py-3 font-mono text-sm font-bold uppercase tracking-[0.14em] ${
-                      isActive ? "text-rust" : "text-ink"
+                    `border-b border-ink/10 py-3 font-mono text-sm font-bold uppercase tracking-[0.14em] transition-transform ${
+                      isActive
+                        ? "translate-x-1 text-rust before:mr-2 before:content-['▸']"
+                        : "text-ink hover:translate-x-1"
                     }`
                   }
                 >
